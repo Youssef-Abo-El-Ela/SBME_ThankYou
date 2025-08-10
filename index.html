@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thank You 💖</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- GSAP for animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<!-- Canvas Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2c3e50;
+    background: linear-gradient(-45deg, #a1c4fd, #c2e9fb, #fbc2eb, #a18cd1);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow: hidden;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .container {
+    position: relative;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    max-width: 500px;
+    width: 90%;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .container {
+      padding: 1.5rem;
+      margin: 1rem;
+      width: calc(100% - 2rem);
+      max-width: none;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    input {
+      width: 85%;
+      font-size: 1rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    button {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+    }
+
+    .message {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      margin-top: 1rem;
+      padding: 0.8rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container {
+      padding: 1rem;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+    }
+
+    input {
+      width: 90%;
+      font-size: 0.9rem;
+    }
+
+    .message {
+      font-size: 1rem;
+      padding: 0.7rem;
+    }
+
+    .floating {
+      font-size: 1rem;
+    }
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  input {
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    border: 2px solid #e3e8f0;
+    font-size: 1rem;
+    outline: none;
+    width: 70%;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+    background: rgba(255, 255, 255, 0.9);
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  }
+
+  input::placeholder {
+    color: #7f8c8d;
+  }
+
+  button {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    color: white;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #2980b9, #1c598a);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+  }
+
+  .message {
+    display: none;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-top: 1.5rem;
+    min-height: 3rem;
+    color: #2c3e50;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+  }
+
+  .error {
+    color: #e74c3c;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  /* Floating hearts/stars */
+  .floating {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(0.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="floating-container"></div>
+
+<div class="container">
+  <h1>Enter Your Special Key ✨</h1>
+  <input type="password" id="password" placeholder="Your unique password...">
+  <br>
+  <button onclick="checkPassword()">Submit</button>
+  <div id="error" class="error"></div>
+  <div id="message" class="message"></div>
+</div>
+
+<script>
+  // Passwords & Messages
+  const messages = {
+    // Darwish
+    "embedded_master":"بما اننا داخلين على اخر سنة لدفعتنا في القسم ان شاء الله فكنت حابب اقول لحضرتك شكرا جدا يا بشمهندس على الترمات اللي فاتوا ، اتعلمت من حضرتك كتير في كل المواد اللي حضرتك درستها لينا و حضرتك كنت بتبذل اقصى مجهود معانا ، فشكرا جدا بجد و ربنا يرزقك كل خير و يجزيك عنا و عن علمك اللي علمته لينا كل خير",
+    //Samar
+    "ai_master": "بما ان دفعتنا داخلة اخر سنة ليها في القسم ان شاء الله فديه رسالة بسيطة كنت حابب اشكر حضرتك فيها عن كل الترمات اللي فاتت ، حضرتك درستي لينا مواد كتير و الحق يقال ابدعتي فيهم كلهم و كل مادة حضرتك كنتي بتبذلي اقصى جهد عشان توصل لينا المعلومة ، كفاية ان حضرتك اكتر حد بيستخدم الشاشة اللي في المدرج بأحسن شكل ، ربنا يكرم حضرتك و يرزقك كل خير و يجعل اللي اتعلمناه من حضرتك صدقة جارية لحضرتك",
+    // Basma
+    "circuits_master": "بما ان دفعتنا خلاص داخلة على اخر سنة ليها  في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل العلم اللي اتعلمناه من حضرتك بالأخص في السيركتس ، بجد من غير حضرتك فيها كنا هنضيع ، فربنا يرزق حضرتك كل خير و يجعل العلم اللي اتعلمناه منك صدقة جارية لحضرتك",
+    //Ghaidaa
+    "the_most_kind": "بما ان دفعتنا خلاص داخلة اخر سنة في القسم ان شاء الله، فكنت حابب ابعت رسالة بسيطة لحضرتك اشكرك فيها على كل حاجة خلال سنين القسم بجد ، اتعلمت من حضرتك كتير و حضرتك ساعدتينا كتير جدا عشان التدريبات و استحملتي غباء الدفعة ، فربنا يكرم حضرتك بجد و يجزيكي كل خير عنا و يجعل كل حاجة حضرتك عملتيها لينا صدقة جارية لحضرتك",
+    // Yara
+    "informatics_master": "بما ان دفعتنا خلاص داخلة على اخر سنة في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل العلم اللي اتعلمناه من حضرتك في مختلف المواد ، بجد حضرتك ساعدتينا كتير و كنتي لطيفة جدا معانا و مش بترخمي علينا خالص ، فربنا يرزق حضرتك كل خير و يجعل العلم اللي اتعلمناه منك صدقة جارية لحضرتك",
+    // Alaa
+    "the_kind_hearted": "بما ان دفعتنا خلاص داخلة على اخر سنة في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل العلم اللي اتعلمناه من حضرتك في مختلف المواد ، بجد حضرتك ساعدتينا كتير و كنتي لطيفة جدا معانا و بتحاولي تسهلي علينا الدنيا ، فربنا يرزق حضرتك كل خير و يجعل العلم اللي اتعلمناه منك صدقة جارية لحضرتك",
+    // Amira
+    "the_motivator": "بما ان دفعتنا خلاص داخلة على اخر سنة في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل العلم اللي اتعلمناه من حضرتك في مختلف المواد ، بجد حضرتك ساعدتينا كتير و كنتي لطيفة جدا معانا و بتحاولي تسهلي علينا الدنيا و كنتي بتحفزيني كتير ، فربنا يرزق حضرتك كل خير و يجعل العلم اللي اتعلمناه منك صدقة جارية لحضرتك",
+    //Dawah
+    "the_most_helpful": "بما ان دفعتنا خلاص داخلة على اخر سنة في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل اللي اتعلمناه من حضرتك، بجد حضرتك ساعدتنا كتير و كنت بتحاول تسهل علينا الدنيا و بتسعى في تبسيط المعلومة لينا  ، فربنا يرزق حضرتك كل خير و يجعل العلم اللي اتعلمناه منك صدقة جارية لحضرتك",
+    //Mikhael
+    "our_big_brother": "بما ان دفعتنا خلاص داخلة على اخر سنة في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل اللي اتعلمناه من حضرتك، بجد حضرتك ساعدتنا كتير و كنت بتحاول تسهل علينا الدنيا و بتسعى في تبسيط المعلومة لينا  و بتحاول تقصر الطريق علينا دايما عشان منقعش في اخطاء اللي قبلنا و كنت بتبذل اقصى مجهود عشان نفهم ، فربنا يرزق حضرتك كل خير و يوفقك دايما ❤",
+    //Peter
+    "our_supporter": "بما اننا داخلين على اخر سنة لدفعتنا في القسم ان شاء الله فكنت حابب اقول لحضرتك شكرا جدا يا بشمهندس على كل المواد اللي فاتت اللي حضرتك درستها لينا ، اتعلمت من حضرتك كتير في كل المواد و حضرتك كنت بتبذل اقصى مجهود معانا و بتدعمنا دايما و بتسهل لينا المعلومة، فشكرا جدا بجد و ربنا يرزقك كل خير و يجزيك عنا و عن علمك اللي علمته لينا كل خير",
+    //Asmaa
+    "the_tolerant": "بما ان دفعتنا خلاص داخلة على اخر سنة في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل العلم اللي اتعلمناه من حضرتك، بجد حضرتك ساعدتينا كتير و كنتي لطيفة جدا معانا و بتحاولي تسهلي علينا الدنيا ، فربنا يرزق حضرتك كل خير و يجعل العلم اللي اتعلمناه منك صدقة جارية لحضرتك",
+    //Mona
+    "the_supportive": "بما ان دفعتنا خلاص داخلة على اخر سنة في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل العلم اللي اتعلمناه من حضرتك، بجد حضرتك ساعدتينا كتير و كنتي لطيفة جدا معانا و بتحاولي تسهلي علينا الدنيا و كنتي بتحفزينا كتير ، فربنا يرزق حضرتك كل خير و يجعل العلم اللي اتعلمناه منك صدقة جارية لحضرتك",
+    //Mohamed Mostafa
+    "the_coding_master": "بما ان دفعتنا خلاص داخلة على اخر سنة في الكلية ان شاء الله فديه رسالة بسيطة كنت حابب اشكر فيها حضرتك على كل العلم اللي اتعلمناه من حضرتك ، بجد حضرتك ساعدتنا كتير و علمتنا حاجات كتير كانت سبب في حبي للبرمجة و اني ابدأ اعرف عنها اكتر و الاقي تدريبات في المجال ،فربنا يرزق حضرتك كل خير و يجعل العلم اللي اتعلمناه منك صدقة جارية لحضرتك"
+  };
+
+  function typeMessage(text, element, speed = 40) {
+    element.textContent = "";
+    let i = 0;
+    function typing() {
+      if (i < text.length) {
+        element.textContent += text.charAt(i);
+        i++;
+        setTimeout(typing, speed);
+      }
+    }
+    typing();
+  }
+
+  function checkPassword() {
+    const input = document.getElementById("password");
+    const messageDiv = document.getElementById("message");
+    const errorDiv = document.getElementById("error");
+    const password = input.value.trim();
+
+    if (messages[password]) {
+      input.style.display = "none";
+      document.querySelector("button").style.display = "none";
+      errorDiv.textContent = "";
+      messageDiv.style.display = "block";
+
+      // Typing effect for message
+      typeMessage(messages[password], messageDiv);
+
+      // Confetti
+      confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+    } else {
+      errorDiv.textContent = "Oops! That key doesn’t match.";
+      gsap.fromTo(input, { x: -10 }, { x: 10, repeat: 3, yoyo: true, duration: 0.1 });
+    }
+  }
+
+  // Floating hearts/stars
+  const floatingSymbols = ["💖", "✨", "🌸", "⭐", "💫"];
+  const floatingContainer = document.getElementById("floating-container");
+
+  function createFloatingSymbol() {
+    const span = document.createElement("span");
+    span.classList.add("floating");
+    span.textContent = floatingSymbols[Math.floor(Math.random() * floatingSymbols.length)];
+    span.style.left = Math.random() * 100 + "vw";
+    span.style.animationDuration = (4 + Math.random() * 4) + "s";
+    span.style.fontSize = (1 + Math.random() * 1.5) + "rem";
+    floatingContainer.appendChild(span);
+    setTimeout(() => { span.remove(); }, 8000);
+  }
+
+  setInterval(createFloatingSymbol, 800);
+</script>
+
+</body>
+</html>
